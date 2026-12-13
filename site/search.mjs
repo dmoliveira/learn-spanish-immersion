@@ -125,21 +125,23 @@ export function createGuideCatalog(article) {
 export function findMatches(catalog, query) {
   const queryTokens = tokens(query);
   if (!queryTokens.length) return [];
+  const normalizedQuery = normalize(query);
   const results = [];
   for (const item of catalog) {
-    const occurrences = item.occurrences.filter((occurrence) =>
-      queryTokens.every((token) => hasWord(occurrence.terms, token))
-    );
-    if (!occurrences.length) continue;
-    const score = (occurrence) => {
-      const label = normalize(occurrence.label);
+    let match;
+    let score = -1;
+    for (const occurrence of item.occurrences) {
+      if (!queryTokens.every((token) => hasWord(occurrence.terms, token))) continue;
       const labelWords = words(occurrence.label);
-      return (label === normalize(query) ? 100 : 0)
+      const rank = (normalize(occurrence.label) === normalizedQuery ? 100 : 0)
         + queryTokens.filter((token) => hasWord(labelWords, token)).length * 10
         + (occurrence.context.startsWith('🚀') ? 0 : 1);
-    };
-    occurrences.sort((a, b) => score(b) - score(a));
-    results.push({ ...item, match: occurrences[0], score: score(occurrences[0]) });
+      if (rank > score) {
+        match = occurrence;
+        score = rank;
+      }
+    }
+    if (match) results.push({ href: item.href, kind: item.kind, match, score });
   }
   return results.sort((a, b) => b.score - a.score);
 }
@@ -152,28 +154,43 @@ export function initializeSearch(doc) {
   const skip = doc.querySelector('[data-search-skip]');
   const status = doc.querySelector('#resource-status');
   const list = doc.querySelector('#resource-results');
+  const more = doc.querySelector('[data-search-more]');
   if (!form || !article || !input || !clear || !skip || !status || !list) return false;
-  const catalog = [...createGuideCatalog(article), ...createCatalog(article, doc.baseURI || 'https://example.invalid/')];
-  if (!catalog.length) return false;
+  const guides = createGuideCatalog(article);
+  // Avoid indexing hundreds of external resources for visitors just browsing.
+  let catalog;
+  function getCatalog() {
+    return catalog ??= [...guides, ...createCatalog(article, doc.baseURI || 'https://example.invalid/')];
+  }
+  if (!guides.length && !getCatalog().length) return false;
   let composing = false;
+  let matches = [];
 
   function update() {
     const query = tidy(input.value);
+    clear.hidden = !query;
+    if (more) more.hidden = true;
     list.replaceChildren();
+    list.scrollTop = 0;
     if (!query) {
       list.hidden = true;
       skip.hidden = true;
-      status.textContent = "Find a topic, guide, place or channel. For page text, use your browser's Find.";
+      status.textContent = "Find a topic, guide, place or channel.";
       return;
     }
-    const matches = findMatches(catalog, query);
+    matches = findMatches(getCatalog(), query);
     status.textContent = matches.length
       ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'} found.`
       : "No matching results. Try another word or use your browser's Find for page text.";
     list.hidden = !matches.length;
     skip.hidden = !matches.length;
+    appendResults();
+  }
+
+  function appendResults() {
+    const start = list.children.length;
     const fragment = doc.createDocumentFragment();
-    for (const item of matches) {
+    for (const item of matches.slice(start, more ? start + 12 : undefined)) {
       const li = doc.createElement('li');
       const link = doc.createElement('a');
       link.href = item.href;
@@ -190,15 +207,86 @@ export function initializeSearch(doc) {
       fragment.append(li);
     }
     list.append(fragment);
+    if (more) more.hidden = list.children.length >= matches.length;
+    if (start) list.children[start]?.querySelector('a').focus();
   }
 
   form.addEventListener('submit', (event) => event.preventDefault());
+  more?.addEventListener('click', appendResults);
+  for (const button of form.querySelectorAll('[data-query]')) {
+    button.addEventListener('click', () => {
+      input.value = button.dataset.query;
+      update();
+      input.focus();
+    });
+  }
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; update(); });
   input.addEventListener('input', (event) => { if (!composing && !event.isComposing) update(); });
   clear.addEventListener('click', () => { input.value = ''; update(); input.focus(); });
   form.hidden = false;
+  if (input.value) update();
   return true;
 }
 
-if (typeof document !== 'undefined') initializeSearch(document);
+export function initializePhrases(doc) {
+  const card = doc.querySelector('.phrase-card');
+  const phrases = [...doc.querySelectorAll('.resource-content td[lang="es"]')]
+    .map((cell) => [cell, cell.nextElementSibling].map((node) => tidy(node?.textContent).replace(/[[\]]/g, '')))
+    .filter(([spanish, english]) => spanish && english);
+  if (!card || !phrases.length) return;
+  const translation = card.querySelector('#translation');
+  const reveal = card.querySelector('[data-translate]');
+  let current = 0;
+  function showEnglish(visible) {
+    translation.hidden = !visible;
+    reveal.setAttribute('aria-expanded', String(visible));
+    reveal.textContent = visible ? 'Hide English' : 'Show English';
+  }
+  function change(step) {
+    current = (current + step + phrases.length) % phrases.length;
+    showEnglish(false);
+    card.querySelector('[data-counter]').textContent = `${current + 1} / ${phrases.length}`;
+    card.querySelector('[lang="es"]').textContent = phrases[current][0];
+    translation.textContent = phrases[current][1];
+  }
+  reveal.addEventListener('click', () => showEnglish(translation.hidden));
+  for (const button of card.querySelectorAll('[data-step]')) {
+    button.addEventListener('click', () => change(Number(button.dataset.step)));
+  }
+  change(0);
+  card.hidden = false;
+}
+
+if (typeof document !== 'undefined') {
+  initializeSearch(document);
+  initializePhrases(document);
+  const back = document.querySelector('.back-to-library');
+  const topics = document.querySelector('.mobile-topic-index');
+  function openTopicIndex() {
+    if (topics && location.hash === '#topic-index') topics.open = true;
+  }
+  openTopicIndex();
+  window.addEventListener('hashchange', openTopicIndex);
+  if (back && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { back.hidden = entry.isIntersecting; })
+      .observe(document.querySelector('.hero'));
+
+    const index = document.querySelector('.desktop-topic-index');
+    const sections = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const link = index.querySelector(`[href="#${CSS.escape(entry.target.id)}"]`);
+        if (!link) continue;
+        index.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'location');
+        const pane = index.closest('.sidebar');
+        const top = link.offsetTop;
+        if (top < pane.scrollTop || top + link.offsetHeight > pane.scrollTop + pane.clientHeight) {
+          pane.scrollTop = top - pane.clientHeight / 2;
+        }
+      }
+    }, { rootMargin: '0px 0px -65% 0px' });
+    document.querySelectorAll('.resource-content > h2').forEach((section) => sections.observe(section));
+  }
+}

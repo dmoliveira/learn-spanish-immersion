@@ -18,11 +18,16 @@
   <a class="skip-link" href="#main-content">Skip to resources</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Spanish immersion home">
-      <span class="brand-mark" aria-hidden="true">¡!</span>
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 52 52">
+        <path fill="#f36138" d="M26 0l5 9 9-5-1 11 10 1-6 8 9 6-10 4 4 10-11-2-2 10-7-8-7 8-2-10-11 2 4-10-10-4 9-6-6-8 10-1-1-11 9 5z"/>
+        <path stroke="currentColor" stroke-linecap="round" stroke-width="3" fill="none" d="M20 22v3m12-3v3m-14 5q8 9 16 0"/>
+      </svg>
       <span><span lang="es">español</span><span class="brand-dot">.</span><small>THE IMMERSION LIBRARY</small></span>
     </a>
     <nav aria-label="Primary navigation" class="header-links">
-      <a class="header-explore" href="#-start-here">Explore the library <span aria-hidden="true">↗</span></a>
+      <a class="header-explore" href="#-start-here">Library</a>
+      <a class="header-explore" href="#-useful-travel-phrases">Phrasebook</a>
+      <a class="header-explore" href="#-a-simple-daily-routine">Daily routine</a>
       <a class="header-topics" href="#topic-index">Topics <span aria-hidden="true">↓</span></a>
       <a href="https://github.com/dmoliveira/learn-spanish-immersion">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -31,34 +36,68 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">✳</span> A LITTLE SPANISH, EVERY DAY</p>
+        <p class="eyebrow">A little Spanish, every day</p>
         <h1 id="hero-title">Your world,<br><em lang="es">en español.</em></h1>
-        <p class="hero-intro">Learn the language through the stories, places and ideas you already love.</p>
+        <p class="hero-intro">Learn Spanish through the stories, places and ideas you already love.</p>
         <form class="library-search" role="search" data-resource-search hidden>
-          <label for="resource-query">Search the library</label>
+          <label class="sr-only" for="resource-query">Search the library</label>
           <div class="search-input-wrap">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="resource-query" type="search" placeholder="Try travel phrases, podcasts, AI..." autocomplete="off" aria-controls="resource-results" aria-describedby="resource-status">
-            <button type="button" data-search-clear>Clear</button>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="resource-query" type="search" placeholder="Search the library…" autocomplete="off" aria-controls="resource-results" aria-describedby="resource-status">
+            <button type="button" data-search-clear hidden>Clear</button>
           </div>
-          <p id="resource-status" class="search-status" role="status" aria-live="polite">Find a topic, guide, place or channel. For page text, use your browser's Find.</p>
+          <div class="quick-search" role="group" aria-label="Suggested searches">
+            <button type="button" data-query="beginner">Beginner</button>
+            <button type="button" data-query="podcasts">Podcasts</button>
+            <button type="button" data-query="stories">Stories</button>
+            <button type="button" data-query="travel">Travel</button>
+          </div>
+          <p id="resource-status" class="search-status" role="status" aria-live="polite"></p>
           <a class="search-skip" data-search-skip href="#after-search" hidden>Skip search results ↓</a>
           <ul id="resource-results" class="search-results" aria-label="Search results" hidden></ul>
+          <button type="button" data-search-more aria-controls="resource-results" hidden>Show more results</button>
         </form>
         <div class="hero-actions" id="after-search" tabindex="-1">
-          <a class="button button-primary" href="#-start-here">Find your starting point <span aria-hidden="true">↗</span></a>
-          <a class="button button-text" href="#-a-simple-daily-routine">Build a daily habit <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#-start-here">Start here <span aria-hidden="true">→</span></a>
+          <a class="button button-text" href="#topic-index">Browse topics <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-note">FREE TO EXPLORE <span aria-hidden="true">·</span> BEGINNER TO ADVANCED</p>
       </div>
       <div class="hero-art">
-        <img src="assets/hero.svg" alt="A sunset over mountains with the words Español, un día a la vez.">
-        <div class="hero-art-footer"><span>LISTEN</span><span>EXPLORE</span><span>SPEAK</span><span aria-hidden="true">✳</span></div>
+        <img src="assets/hero.svg" width="760" height="450" fetchpriority="high" alt="A sailboat passing a hillside village at sunset.">
+        <div class="postmark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="41" stroke-dasharray="2 3"/>
+            <path d="M39 32h22m-26 36q5-4 10 0t10 0 10 0m-30 5q5-4 10 0t10 0 10 0"/>
+            <path fill="currentColor" d="m50 16 1.5 5 5 1.5-5 1-1.5 5-1.5-5-5-1 5-1.5z"/>
+          </svg>
+          <span lang="es">¡Hola!</span>
+        </div>
+        <section class="phrase-card" aria-label="Travel phrase practice" hidden>
+          <div class="phrase-heading">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M20 3H5A3 3 0 0 0 2 6v9a3 3 0 0 0 3 3h2v4l6-4h7a2 2 0 0 0 2-2V5zM7 9h10M7 13h6"/></svg>
+            Travel phrases <span data-counter></span>
+          </div>
+          <div class="phrase-copy" aria-live="polite" aria-atomic="true">
+            <p lang="es"></p>
+            <p id="translation" hidden></p>
+          </div>
+          <div class="phrase-actions">
+            <button type="button" data-translate aria-controls="translation" aria-expanded="false">Show English</button>
+            <button type="button" data-step="-1" aria-label="Previous phrase">←</button>
+            <button type="button" data-step="1" aria-label="Next phrase">→</button>
+          </div>
+        </section>
       </div>
     </section>
 
     <nav class="topic-strip" aria-label="Explore your interests">
-      <span>YOUR INTERESTS, IN SPANISH</span><a href="#-learn-spanish">🎧 LEARNING</a><a href="#-news--current-affairs">📰 NEWS</a><a href="#-travel--everyday-life">🧳 TRAVEL</a><a href="#-screen--sound">🎭 SCREEN &amp; SOUND</a><a href="#-ai-machine-learning--technology">🤖 TECH</a><a href="#-nintendo--gaming">🎮 GAMING</a><a href="#-catholicism-philosophy--traditional-culture">⛪ FAITH &amp; CULTURE</a>
+      <a href="#-learn-spanish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6M3 13h4v8H5a2 2 0 0 1-2-2zm18 0h-4v8h2a2 2 0 0 0 2-2z"/></svg>Learning</a>
+      <a href="#-reading--stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/></svg>Stories</a>
+      <a href="#-news--current-affairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h15q2 0 2-2V8h-4M5 21a2 2 0 0 1-2-2V3h15v16a2 2 0 0 0 2 2M7 8h7m-7 4h7m-7 4h3"/></svg>News</a>
+      <a href="#-travel--everyday-life"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14-6-2-2 2 5 3 3 5 2-2-2-5 5-4 5 7 2-2-4-9q5-5 2-5l-5 3-9-3-2 2 7 5Z"/></svg>Travel</a>
+      <a href="#-screen--sound"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 8v8l6-4Z"/></svg>Film &amp; music</a>
+      <a href="#-ai-machine-learning--technology"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20M10 8l-2 2 2 2m4-4 2 2-2 2"/></svg>Tech</a>
+      <a href="#-nintendo--gaming"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q4 0 5 10c0 4-3 4-6 0H8c-3 4-6 4-6 0Q3 6 7 6zm0 3v4m-2-2h4m6 1h.2M18 10h.2"/></svg>Gaming</a>
     </nav>
 
     <div class="library-layout">
@@ -81,6 +120,7 @@
       </article>
     </div>
   </main>
+  <a class="back-to-library" href="#top" hidden>↑ Library</a>
   <footer class="site-footer">
     <div><strong lang="es">¡Vamos!</strong><p>One day, one story, one new word at a time.</p></div>
     <div class="footer-links"><a href="https://github.com/dmoliveira/learn-spanish-immersion">View on GitHub ↗</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support the project ↗</a></div>

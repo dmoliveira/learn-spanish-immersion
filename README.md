@@ -1,12 +1,14 @@
 <div align="center">
 
-![Español: un día a la vez — listen, explore, speak](assets/hero.svg)
+![Español: un día a la vez — listen, explore, speak](assets/banner.svg)
 
 # 🇪🇸 Learn Spanish Through Immersion 🌎
 
 **A practical guide to learning Spanish with YouTube, news, podcasts, travel, gaming and the topics you already love.**
 
 [🌐 Explore the website](https://dmoliveira.github.io/learn-spanish-immersion/)
+
+Practise a travel phrase, reveal its meaning, or try a one-tap search for beginner resources, podcasts and stories.
 
 [![Website](https://img.shields.io/badge/explore-the%20website-21796e)](https://dmoliveira.github.io/learn-spanish-immersion/)
 [![Spanish](https://img.shields.io/badge/language-Espa%C3%B1ol-e95638)](#-start-here)
@@ -719,7 +721,7 @@ Repeat a week or switch topics whenever you need to. This is a practice plan, no
 
 The original watchlist came from a Spanish-learning conversation and is organized here for browsing. Difficulty and topic descriptions are guides, not endorsements; creators' content and links can change. Search links are labeled, and channel handles should be checked before subscribing. If you find an outdated link or have a useful suggestion, [open an issue](https://github.com/dmoliveira/learn-spanish-immersion/issues/new).
 
-**Contributing a link?** Prefer the creator's official Spanish-language page or channel, briefly describe its topic and level, and label search links and paid features. Check that the destination is the intended creator, not just that it opens. With Node.js 22, run `npm ci --ignore-scripts`, `npm run check:links` for local anchors and files, and `npm run check:resources` for at least 30 distinct direct resource entries in each main topic. Search-result pointers do not count; a useful resource may appear in more than one topic. These automated checks do **not** verify external websites or their content. The [website](https://dmoliveira.github.io/learn-spanish-immersion/) is generated from this README; to preview changes, run `npm test`, `npm run build`, and `python3 -m http.server --directory dist`, then visit `http://localhost:8000/`.
+**Contributing a link?** Prefer the creator's official Spanish-language page or channel, briefly describe its topic and level, and label search links and paid features. Check that the destination is the intended creator, not just that it opens. With Node.js 22, run `npm ci --ignore-scripts`, `npm run check:links` for local anchors and files, and `npm run check:resources` for at least 30 distinct direct resource entries in each main topic. Search-result pointers do not count; a useful resource may appear in more than one topic. These automated checks do **not** verify external websites or their content. The [website](https://dmoliveira.github.io/learn-spanish-immersion/) is generated from this README; to preview changes, run `npm test` to build and check the site, then `python3 -m http.server --directory dist` and visit `http://localhost:8000/`.
 
 ## 💛 Support the project
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { parseHTML } from 'linkedom';
-import { createCatalog, createGuideCatalog, findMatches, initializeSearch, normalize } from '../site/search.mjs';
+import { createCatalog, createGuideCatalog, findMatches, initializePhrases, initializeSearch, normalize } from '../site/search.mjs';
 import { renderSite } from '../site/render.mjs';
 
 const fixture = `<!doctype html><html><body>
@@ -219,4 +219,34 @@ test('actual generated README resources form a searchable catalog', async () => 
   assert.ok(!film.includes('https://www.rtve.es/play/videos/cuentame-como-paso/'));
   assert.ok(movies.includes('https://www.rtvcplay.co/cine'));
   assert.ok(tv.includes('https://www.rtve.es/play/videos/cuentame-como-paso/'));
+});
+
+test('the built library reveals bilingual phrases and batches broad searches', async () => {
+  const markdown = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  const template = await readFile(new URL('../site/template.html', import.meta.url), 'utf8');
+  const doc = makeDocument(await renderSite(markdown, template));
+  initializePhrases(doc);
+  const phrase = doc.querySelector('.phrase-card [lang="es"]');
+  const translation = doc.querySelector('#translation');
+  assert.equal(phrase.textContent, '¿Dónde está la estación?');
+  doc.querySelector('[data-translate]').click();
+  assert.equal(translation.hidden, false);
+  assert.equal(translation.textContent, 'Where is the station?');
+  doc.querySelector('[data-step="-1"]').click();
+  assert.equal(translation.hidden, true);
+  assert.equal(phrase.textContent, '¿Aceptan tarjeta?');
+  doc.querySelector('[data-step="1"]').click();
+  assert.equal(phrase.textContent, '¿Dónde está la estación?');
+
+  initializeSearch(doc);
+  doc.querySelector('[data-query="podcasts"]').click();
+  const list = doc.querySelector('#resource-results');
+  const more = doc.querySelector('[data-search-more]');
+  const total = parseInt(doc.querySelector('#resource-status').textContent, 10);
+  assert.ok(list.children.length > 0 && list.children.length < total);
+  for (let i = 0; !more.hidden && i < total; i++) more.click();
+  assert.equal(new Set([...list.querySelectorAll('a')].map((link) => link.href)).size, total);
+  assert.equal(more.hidden, true);
+  doc.querySelector('[data-search-clear]').click();
+  assert.equal(list.hidden, true);
 });

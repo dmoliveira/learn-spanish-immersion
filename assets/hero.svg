@@ -1,6 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-<title id="title">Español, un día a la vez</title><desc id="desc">A warm sunset over mountains, with a speech bubble and a path towards Spanish immersion.</desc>
-<defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#182f43"/><stop offset="1" stop-color="#355c62"/></linearGradient></defs>
-<rect width="1200" height="320" rx="24" fill="url(#sky)"/><circle cx="1002" cy="92" r="57" fill="#f9bf66"/><path d="M0 268 185 169 320 248 500 155 660 258 835 176 1025 267 1200 188V320H0Z" fill="#284b50"/><path d="M0 302 205 226 358 294 550 218 755 307 958 226 1200 308V320H0Z" fill="#162f3c"/>
-<rect x="64" y="61" width="66" height="53" rx="15" fill="#f9bf66"/><path d="m82 109 0 17 18-17" fill="#f9bf66"/><text x="97" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#182f43">¡!</text>
-<text x="155" y="103" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#fff8e9">ESPAÑOL</text><text x="68" y="169" font-family="Arial,sans-serif" font-size="29" fill="#fff8e9">Un día a la vez.</text><text x="68" y="209" font-family="Arial,sans-serif" font-size="18" fill="#f9d99c">LISTEN · EXPLORE · SPEAK</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" role="img" aria-labelledby="scene">
+  <title id="scene">A little white sailboat glides past a hillside village at sunset</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ed6748"/><stop offset=".4" stop-color="#ffa659"/><stop offset=".67" stop-color="#ffe58c"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".1" y2="1">
+      <stop stop-color="#57bab5"/><stop offset="1" stop-color="#08696f"/>
+    </linearGradient>
+    <linearGradient id="shore" x2="0" y2="1">
+      <stop stop-color="#073e3d" stop-opacity="0"/><stop offset="1" stop-color="#073e3d"/>
+    </linearGradient>
+    <path id="cypress" d="M0 0C-12-6-8-54 1-73 12-50 14-5 0 0" fill="#064544"/>
+    <g id="home">
+      <path fill="#fff5cf" d="M0 0h66v58H0z"/>
+      <path fill="#ecaa6b" d="M45 0h21v58H45z"/>
+      <path fill="#d04a27" d="m-4 2 10-12h49L71 2Z"/>
+      <path fill="#f97232" d="m-4 2 10-12h28L46 2Z"/>
+      <path fill="#154741" d="M7 12h8v12H7zm17 0h8v12h-8zm29 0h6v11h-6zM12 58V43a8 8 0 0 1 16 0v15z"/>
+    </g>
+    <g id="orange">
+      <circle r="13" fill="#ff782e"/><path fill="#ffb73f" d="M-12 3Q-15-11 1-13-9-9-12 3"/>
+      <path fill="#559c64" d="M0-11Q1-28 20-25 10-12 0-11"/>
+    </g>
+    <path id="leaf" fill="#257567" d="M0 0Q-17-28-1-46Q15-26 0 0"/>
+    <path id="bird" d="M0 0Q13-4 20 6Q23-6 36-9Q25-2 21 13Q13 2 0 0" fill="#123e3d"/>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="paper" width="132" height="132" patternUnits="userSpaceOnUse">
+      <rect width="132" height="132" filter="url(#grain)" opacity=".14"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v450H0z"/>
+  <circle cx="310" cy="176" r="99" fill="#fff4b5"/>
+  <g fill="#ffdfa2">
+    <path d="M0 102q34-16 56-9 28-25 48-8 29-4 41 10l109 7zm484 15 54-7q21-14 34-9 24-29 48-18l48 20 92 8v6z"/>
+    <path d="m120 130 106-5 78 5zm275 9 137-4 14 4zM0 170l90-8 99 8z" opacity=".72"/>
+  </g>
+  <use href="#bird" x="390" y="81"/><use href="#bird" transform="translate(438 55) scale(.69)"/><use href="#bird" transform="translate(351 64) scale(.48)"/>
+  <path fill="#e58752" d="M0 126q35-11 90 32l63-8 50 30 48 11 51 33 69-17 37-23 77-9 38-36 64-1 39-28 134-41v221H0z"/>
+  <path fill="#b35948" d="m0 156 38-12 99 51 51-7 48 28 47 11 21 19H0zm351 98 82-43 44-3 32-22 81-18 91-49 79 10v149z"/>
+  <path fill="#1b726d" d="M0 168q56 21 103 65l45-3 92 27H0zm396 91 51-27 76-12 57-35 180-17v105z"/>
+  <path fill="url(#water)" d="M0 250h760v200H0z"/>
+  <g stroke="#fff0ae" stroke-width="4" stroke-linecap="round">
+    <path d="M208 257h186m-177 9h59m12 0h96m-124 11h99m-108 10h51m10 0h20m-64 11h41m13 0h35m-64 10h34m-19 11h41m-64 10h18"/>
+  </g>
+  <path d="M22 276h158m172 10h63m-217 42h65m-92-22h94m57 34h86m-92 17h45m-139 28h50m-4-11h52m-213-42h65m109 69h101" fill="none" stroke="#8fd6be" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(211 316)">
+    <path stroke="#174944" stroke-width="3" d="M0 0v-98"/>
+    <path fill="#fff6d8" d="M-4-89v82h-54zm10 16 33 63H6z"/>
+    <path fill="#d84628" d="M-3-95h-22l22 10z"/>
+    <path d="M-62-3H46Q40 8 19 10h-62Z" fill="#093f43"/>
+    <path d="M-57 14h92m-75 9h35" stroke="#f8d895" stroke-width="3"/>
+  </g>
+  <path d="m399 283 69-27 17-17 140-63 135-81v355H427l32-91Z" fill="#166658"/>
+  <use href="#cypress" transform="translate(515 221) scale(1.1 1.5)"/><use href="#cypress" transform="translate(661 174) scale(1.4 1.65)"/>
+  <use href="#home" transform="translate(524 177) scale(.9)"/><use href="#home" transform="translate(626 171) scale(1.2)"/>
+  <g transform="translate(571 98)">
+    <path fill="#ffedbb" d="M0 0h51v111H0z"/><path fill="#e78f49" d="M36 0h15v111H36z"/>
+    <path fill="#db4722" d="m-7 3 33-46L58 3z"/><path fill="#8d3827" d="M26-43 58 3H36z"/>
+    <path fill="#173f3a" d="M8 35V23a10 10 0 0 1 20 0v12zm32 0V22q3-12 7 0v13zM25-42v-14h2v14z"/>
+    <circle cx="18" cy="68" r="11" fill="#fffdf0"/><path stroke="#a4522e" stroke-width="2" d="M18 60v8l5 3"/>
+    <path fill="#cd6434" d="M-4 42h59v4H-4z"/>
+  </g>
+  <use href="#home" transform="translate(565 188) scale(1.45)"/><use href="#home" transform="translate(476 221) scale(.85)"/>
+  <use href="#home" transform="translate(649 229) scale(1.4)"/><use href="#home" transform="translate(519 244) scale(1.28)"/>
+  <use href="#home" transform="translate(424 251) scale(.8)"/><use href="#home" transform="translate(608 274) scale(.9)"/>
+  <use href="#cypress" transform="translate(503 288) scale(1.5 1.3)"/><use href="#cypress" transform="translate(673 310) scale(1.9 2.6)"/>
+  <path d="M760 258q-61-6-79 56-68-33-94 3l-52-25-55 17-8-12-39-6-40-13-36 16 60 17 24 32 42 8-117 46-7 53h401z" fill="#105247"/>
+  <path d="m363 294 28-12 41 10 35 6 20 19-50-13-12 3zM438 314l32 17 88 5-119 39 17-24z" fill="#e69856"/>
+  <path d="M0 158Q62 176 50 238q63-22 72 50l-21 31q68 4 94 73l109 49 136-51q62-56 140-30 3-71 63-40 31-51 75-24l42-20v174H0Z" fill="#073e3d"/>
+  <path d="M75 402Q104 240-26 145m139 162q-43 16-46 98m593-41q42-33 63-123" stroke="#216953" stroke-width="5" fill="none"/>
+  <use href="#leaf" transform="translate(60 318) rotate(-54) scale(1.65)"/><use href="#leaf" transform="translate(74 343) rotate(25)"/>
+  <use href="#leaf" transform="translate(138 349) rotate(76) scale(1.25)"/><use href="#leaf" transform="translate(53 240) rotate(25) scale(1.4)"/>
+  <use href="#leaf" transform="translate(729 310) rotate(29) scale(1.8)"/><use href="#leaf" transform="translate(685 374) rotate(-25)"/>
+  <use href="#orange" x="47" y="268"/><use href="#orange" transform="translate(91 290) scale(1.3)"/>
+  <use href="#orange" x="126" y="361"/><use href="#orange" x="694" y="316"/><use href="#orange" x="725" y="342"/>
+  <path fill="url(#paper)" d="M0 0h760v450H0z"/>
+  <path fill="url(#shore)" d="M0 403h760v47H0z"/>
+</svg>
