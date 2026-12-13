@@ -48,12 +48,12 @@ a:focus-visible, summary:focus-visible, .table-scroll:focus-visible, #main-conte
 .button-primary:hover { background: #28544f; color: #fff; }
 .button-text { padding-left: 0; color: var(--ink); }
 .button-text:hover { color: #963c24; }
-.hero-art { position: relative; border-radius: 0 0 1.65rem 1.65rem; background: linear-gradient(transparent 45%, var(--ink) 46%); filter: drop-shadow(0 16px 14px #183c3c20); }
+.hero-art { position: relative; filter: drop-shadow(0 16px 14px #183c3c20); }
 .hero-art img { display: block; width: 100%; height: auto; border-radius: 48% 48% 0 0 / 72% 72% 0 0; }
 .postmark { position: absolute; top: 2%; right: -1%; width: 19%; aspect-ratio: 1; transform: rotate(13deg); display: grid; place-items: center; color: var(--ink); border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 5px var(--paper); }
 .postmark svg { position: absolute; inset: 0; width: 100%; }
 .postmark span { font: italic 650 clamp(1.2rem, 1.95vw, 1.7rem)/1 var(--serif); letter-spacing: -.06em; }
-.phrase-card { position: relative; padding: .45rem 6% 5%; color: var(--white); }
+.phrase-card { position: relative; padding: .8rem 6% 5%; color: var(--white); background: var(--ink); border-radius: 0 0 1.65rem 1.65rem; }
 .phrase-mode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .25rem; gap: .25rem; margin-top: .9rem; background: #022e30; border-radius: .85rem; }
 .phrase-mode button { border: 1px solid transparent; min-height: 42px; padding: .5rem .35rem; border-radius: .65rem; background: none; font: inherit; font-size: .85rem; font-weight: 700; color: #e3f6eb; }
 .phrase-mode button[aria-pressed=true] { background: #c5edd7; color: var(--ink); }
