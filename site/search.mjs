@@ -237,20 +237,32 @@ export function initializePhrases(doc) {
   if (!card || !phrases.length) return;
   const translation = card.querySelector('#translation');
   const reveal = card.querySelector('[data-translate]');
+  const prompt = card.querySelector('.phrase-copy p');
+  const directions = card.querySelectorAll('[data-direction]');
+  let recall = false;
   let current = 0;
-  function showEnglish(visible) {
+  function showAnswer(visible) {
     translation.hidden = !visible;
     reveal.setAttribute('aria-expanded', String(visible));
-    reveal.textContent = visible ? 'Hide English' : 'Show English';
+    reveal.textContent = `${visible ? 'Hide' : 'Show'} ${recall ? 'Spanish' : 'English'}`;
   }
   function change(step) {
     current = (current + step + phrases.length) % phrases.length;
-    showEnglish(false);
+    showAnswer(false);
     card.querySelector('[data-counter]').textContent = `${current + 1} / ${phrases.length}`;
-    card.querySelector('[lang="es"]').textContent = phrases[current][0];
-    translation.textContent = phrases[current][1];
+    prompt.lang = recall ? 'en' : 'es';
+    translation.lang = recall ? 'es' : 'en';
+    prompt.textContent = phrases[current][recall ? 1 : 0];
+    translation.textContent = phrases[current][recall ? 0 : 1];
   }
-  reveal.addEventListener('click', () => showEnglish(translation.hidden));
+  for (const button of directions) {
+    button.addEventListener('click', () => {
+      recall = button.dataset.direction === 'recall';
+      for (const other of directions) other.setAttribute('aria-pressed', String(other === button));
+      change(0);
+    });
+  }
+  reveal.addEventListener('click', () => showAnswer(translation.hidden));
   for (const button of card.querySelectorAll('[data-step]')) {
     button.addEventListener('click', () => change(Number(button.dataset.step)));
   }

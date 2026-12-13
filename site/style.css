@@ -54,6 +54,16 @@ a:focus-visible, summary:focus-visible, .table-scroll:focus-visible, #main-conte
 .postmark svg { position: absolute; inset: 0; width: 100%; }
 .postmark span { font: italic 650 clamp(1.2rem, 1.95vw, 1.7rem)/1 var(--serif); letter-spacing: -.06em; }
 .phrase-card { position: relative; padding: .45rem 6% 5%; color: var(--white); }
+.phrase-mode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .25rem; gap: .25rem; margin-top: .9rem; background: #022e30; border-radius: .85rem; }
+.phrase-mode button { border: 1px solid transparent; min-height: 42px; padding: .5rem .35rem; border-radius: .65rem; background: none; font: inherit; font-size: .85rem; font-weight: 700; color: #e3f6eb; }
+.phrase-mode button[aria-pressed=true] { background: #c5edd7; color: var(--ink); }
+.phrase-mode button:is(:hover,:focus-visible) { border-color: var(--yellow); }
+.phrase-card:has([data-direction=recall][aria-pressed=true]) .phrase-copy p:first-child { font-style: italic; color: #ffdfad; }
+@media (max-width: 600px) {
+  .hero-art > img { aspect-ratio: 2.55; object-fit: cover; object-position: center 55%; }
+  .phrase-mode button { font-size: .8rem; }
+  .phrase-card .phrase-actions { flex-wrap: wrap; }
+}
 .phrase-heading, .phrase-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .phrase-heading { color: var(--yellow); text-transform: uppercase; font-size: .74rem; font-weight: 750; letter-spacing: .14em; }
 .phrase-heading span { margin-left: auto; font-variant-numeric: tabular-nums; }
